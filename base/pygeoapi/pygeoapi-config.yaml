@@ -24,8 +24,8 @@ server:
     path: /templates
     static: /pygeoapi/pygeoapi/static
 logging:
-  level: DEBUG
-  logfile: /tmp/pygeoapi.log
+  level: ERROR
+  # logfile: /tmp/pygeoapi.log to log to stdout https://docs.pygeoapi.io/en/latest/configuration.html#logging
 metadata:
   identification:
     title:
@@ -4463,8 +4463,8 @@ resources:
             begin:
             end: null
     limits:
-      default_items: 50
-      max_items: 100
+      default_items: 10
+      max_items: 50
       on_exceed: throttle
     providers:
         - type: feature
