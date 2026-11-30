@@ -24,8 +24,8 @@ server:
     path: /templates
     static: /pygeoapi/pygeoapi/static
 logging:
-  level: DEBUG
-  logfile: /tmp/pygeoapi.log
+  level: ERROR
+  # logfile: /tmp/pygeoapi.log to log to stdout https://docs.pygeoapi.io/en/latest/configuration.html#logging
 metadata:
   identification:
     title:
