@@ -10,7 +10,7 @@ spec:
       containers:
         - name: pygeoapi
           # We use this pygeoapi version by default.
-          image: geopython/pygeoapi@sha256:446981278f86f4bb01e38fb7a99bb490a66705929e6d98f8cea69885d7028e21
+          image: geopython/pygeoapi@sha256:870117c107ffed5a05123f4f0bc1ca64e3d799aa254262828e31149db565641f
           command:
             - bash
             - /etc/pygeoapi/entrypoint.sh
