@@ -14,9 +14,9 @@ namespace: ogcapi
 # this sample, in case wtou need to do so.
 images:
   - name: geopython/pygeoapi
-    newTag: latest
+    newTag: sha256:870117c107ffed5a05123f4f0bc1ca64e3d799aa254262828e31149db565641f
   - name: ghcr.io/maplibre/martin
-    newTag: latest
+    newTag: 1.13.0
 
 patches:
   # We do not know in advance the IP address under which pygeoapi will be
