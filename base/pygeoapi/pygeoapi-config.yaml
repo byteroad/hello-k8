@@ -1165,7 +1165,7 @@ resources:
       name: WMSFacade
       data: https://geo.dgterritorio.gov.pt/wms/cosc2018
       options:
-        layer: COSc
+        layer: COSc2018
         style: default
         version: 1.3.0
       format:
@@ -1217,7 +1217,7 @@ resources:
       name: WMSFacade
       data: https://geo.dgterritorio.gov.pt/wms/cosc2020
       options:
-        layer: COSc
+        layer: COSc2020
         style: default
         version: 1.3.0
       format:
@@ -1269,7 +1269,7 @@ resources:
       name: WMSFacade
       data: https://geo.dgterritorio.gov.pt/wms/cosc2021
       options:
-        layer: COSc
+        layer: COSc2021
         style: default
         version: 1.3.0
       format:
@@ -1321,7 +1321,7 @@ resources:
       name: WMSFacade
       data: https://geo.dgterritorio.gov.pt/wms/cosc2022
       options:
-        layer: COSc
+        layer: COSc2022
         style: default
         version: 1.3.0
       format:
