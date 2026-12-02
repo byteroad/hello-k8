@@ -1624,7 +1624,7 @@ resources:
     providers:
     - type: map
       name: WMSFacade
-      data: https://cartografia.dgterritorio.gov.pt/wms/ortos2015
+      data: https://geo.dgterritorio.gov.pt/wms/ortos2015
       format:
         name: png
         mimetype: image/png
@@ -1672,7 +1672,7 @@ resources:
     providers:
     - type: map
       name: WMSFacade
-      data: https://cartografia.dgterritorio.gov.pt/wms/ortos2015
+      data: https://geo.dgterritorio.gov.pt/wms/ortos2015
       format:
         name: png
         mimetype: image/png
@@ -1773,7 +1773,7 @@ resources:
         name: png
         mimetype: image/png
       options:
-        layer: ortos2012-FalsaCor
+        layer: Ortos2012-FalsaCor
         style: default
         version: 1.3.0
   ortos2010-rgb:
@@ -1867,7 +1867,7 @@ resources:
         name: png
         mimetype: image/png
       options:
-        layer: Ortos2010-FalsaCor
+        layer: Ortos2010-IRG
         style: default
         version: 1.3.0
   ortos2004-2006-rgb:
@@ -1961,7 +1961,7 @@ resources:
         name: png
         mimetype: image/png
       options:
-        layer: ortos2004-2006-FalsaCor
+        layer: Ortos2004-2006-FalsaCor
         style: default
         version: 1.3.0
   ortos1995-irg:
@@ -2102,7 +2102,7 @@ resources:
         name: png
         mimetype: image/png
       options:
-        layer: ortos2007-FalsaCor
+        layer: Ortos2007-FalsaCor
         style: default
         version: 1.3.0
   ortos2025-rgb:
