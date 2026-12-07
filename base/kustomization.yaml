@@ -1,7 +1,6 @@
 ---
 resources:
   - pygeoapi
-  - tiles-caop
   - tiles-scalargis
   - tiles-k8
   #- ingress-ssl.yaml

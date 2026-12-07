@@ -6,7 +6,8 @@ This directory contains a Kubernetes deployment of:
 
 * A [pygeoapi](https://pygeoapi.io/) instance, configured to show some - and eventually, all - collections 
   from [OGC API DGT](https://github.com/dgterritorio/OGCAPI). 
-* Tiles servers for the CAOP, scalar-gis and internal DB collections (tiles-caop, tiles-inspire, tiles-scalargis, tiles). The servers use [martin](https://github.com/maplibre/martin) a blazing fast and lightweight PostGIS tile server.
+* Tiles servers for the CAOP, scalar-gis and k8 (tiles-caop, tiles-scalargis, tiles-k8). The servers use [martin](https://github.com/maplibre/martin) a blazing fast and lightweight PostGIS tile server.
+* [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), for traffic routing. See (Recommended developments)[#recommended-developments]
 
 The Kubernetes manifests needed to run this server are generated with
 [Kustomize](https://kustomize.io/). They build upon [a common base definition](./base/).
@@ -110,6 +111,36 @@ Apply:
 
 ## Create secrets from .env file
 
+These should be the contents of the .env file (*sensitive information is masked:* ****):
+
+```bash
+PYGEOAPI_OPENAPI_GENERATE_FAIL_ON_INVALID_COLLECTION="false"
+HOST_URL=https://ogcapi.dgterritorio.gov.pt/
+HOSTNAME=ogcapi.dgterritorio.gov.pt
+CONTAINER_PORT=5000
+PYGEOAPI_CONFIG=/etc/pygeoapi/pygeoapi-config.yaml
+PYGEOAPI_OPENAPI=/var/lib/pygeoapi/pygeoapi-openapi.yaml
+REMOTE_CAOP_HOST=***.***.*.**
+REMOTE_CAOP_PORT=5432
+REMOTE_CAOP_DB=***
+REMOTE_CAOP_USER=******
+REMOTE_CAOP_PASSWORD=***********
+REMOTE_CAOP_URL=postgresql://****:************@***.***.*.**:5432/****
+REMOTE_SCALARGIS_HOST=192.168.10.123
+REMOTE_SCALARGIS_PORT=******
+REMOTE_SCALARGIS_DB=*****
+REMOTE_SCALARGIS_USER=******
+REMOTE_SCALARGIS_PASSWORD=******
+REMOTE_SCALARGIS_URL=postgresql://****:************@***.***.*.**:5432/****
+MATOMO_TOKEN=********************
+K8_HOST=***.***.*.**
+K8_PORT=******
+K8_DB=****
+K8_USER=*****
+K8_URL=postgresql://****:************@***.***.*.**:5432/****?sslmode=require
+K8_PASSWORD=********
+```
+
 ```bash
 kubectl create secret generic app-secrets \
   --from-env-file=.env \
@@ -144,6 +175,7 @@ Get ingress ports (here, 31356 and 30244):
 
 ```
 kubectl get service -n ogcapi
+
 NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                     AGE
 ingress-nginx-controller             LoadBalancer   10.100.243.63   <pending>     80:31356/TCP,443:30244/TCP  46m
 ingress-nginx-controller-admission   ClusterIP      10.111.8.54     <none>        443/TCP                     46m
@@ -163,6 +195,7 @@ Check where ingress is running (here, vmintergeo2):
 Get IP of that server (here, 192.168.2.42):
 
     kubectl get nodes -o wide
+
     NAME          STATUS   ROLES           AGE    VERSION    INTERNAL-IP    EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
     vmintergeo1   Ready    control-plane   134m   v1.30.14   192.168.2.41   <none>        Ubuntu 24.04.4 LTS   6.8.0-124-generic   containerd://2.2.1
     vmintergeo2   Ready    <none>          110m   v1.30.14   192.168.2.42   <none>        Ubuntu 24.04.4 LTS   6.8.0-124-generic   containerd://2.2.1
@@ -302,14 +335,13 @@ Recreate Flannel:
     configmap/kube-flannel-cfg created
     daemonset.apps/kube-flannel-ds created
 
-## Next Steps
-
-- Add README for k8 install
-
 ## Generate Diagrams
 
     kubectl kustomize base | docker run -v "$(pwd)":/work -i philippemerle/kubediagrams kube-diagrams - -o diagram.png
 
+## Recommended Developments
+
+The Ingress API has been frozen. The Kubernetes project recommends switching to Gateway or Traefik.
 
 ## License
 
