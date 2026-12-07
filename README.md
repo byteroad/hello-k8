@@ -6,7 +6,7 @@ This directory contains a Kubernetes deployment of:
 
 * A [pygeoapi](https://pygeoapi.io/) instance, configured to show some - and eventually, all - collections 
   from [OGC API DGT](https://github.com/dgterritorio/OGCAPI). 
-* Tiles servers for the CAOP, scalar-gis and k8 (tiles-caop, tiles-scalargis, tiles-k8). The servers use [martin](https://github.com/maplibre/martin) a blazing fast and lightweight PostGIS tile server.
+* Tiles servers for scalar-gis and k8 (tiles-caop, tiles-k8). The servers use [martin](https://github.com/maplibre/martin) a blazing fast and lightweight PostGIS tile server.
 * [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), for traffic routing. See (Recommended developments)[#recommended-developments]
 
 The Kubernetes manifests needed to run this server are generated with
