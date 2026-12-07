@@ -7,6 +7,7 @@ This directory contains a Kubernetes deployment of:
 * A [pygeoapi](https://pygeoapi.io/) instance, configured to show some - and eventually, all - collections 
   from [OGC API DGT](https://github.com/dgterritorio/OGCAPI). 
 * Tiles servers for the CAOP, scalar-gis and k8 (tiles-caop, tiles-scalargis, tiles-k8). The servers use [martin](https://github.com/maplibre/martin) a blazing fast and lightweight PostGIS tile server.
+* [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), for traffic routing. See (Recommended developments)[#recommended-developments]
 
 The Kubernetes manifests needed to run this server are generated with
 [Kustomize](https://kustomize.io/). They build upon [a common base definition](./base/).
@@ -338,6 +339,9 @@ Recreate Flannel:
 
     kubectl kustomize base | docker run -v "$(pwd)":/work -i philippemerle/kubediagrams kube-diagrams - -o diagram.png
 
+## Recommended Developments
+
+The Ingress API has been frozen. The Kubernetes project recommends switching to Gateway or Traefik.
 
 ## License
 
